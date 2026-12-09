@@ -25,6 +25,20 @@
 .steps::before{content:"";position:absolute;top:28px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,var(--accent-1),var(--accent-3));transform:scaleX(0);transform-origin:left;border-radius:2px}
 .process.visible .steps::before{animation:drawX 1.4s .2s ease-out forwards}
 @keyframes drawX{to{transform:scaleX(1)}}
+/* turn-by-turn relay: one green dot travels to the next step, lights it up, then the next dot goes (loops) */
+.step:nth-child(2){--hop:1}.step:nth-child(3){--hop:2}
+.step:not(:last-child)::after{content:"";position:absolute;top:28px;left:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;opacity:0;z-index:0;
+  background:radial-gradient(circle,#b9f6ca 0,var(--accent-2) 55%,var(--accent-1) 100%);box-shadow:0 0 10px 3px rgba(76,175,80,.7)}
+.process.visible .step:not(:last-child)::after{animation:dotHopX 6.4s calc(1.9s + var(--hop,0) * 1.6s) linear infinite}
+@keyframes dotHopX{0%{left:50%;opacity:0}1%{left:50%;opacity:1;animation-timing-function:ease-in-out}21%{left:calc(150% + 1.5rem);opacity:1}22%,100%{left:calc(150% + 1.5rem);opacity:0}}
+@keyframes dotHopY{0%{top:28px;opacity:0}1%{top:28px;opacity:1;animation-timing-function:ease-in-out}21%{top:calc(100% + 1.75rem + 28px);opacity:1}22%,100%{top:calc(100% + 1.75rem + 28px);opacity:0}}
+/* each circle pulses when a dot arrives (step 1 pulses as the first dot leaves) */
+.process.visible .steps .step .step-num{animation:popIn .5s var(--d,0s) cubic-bezier(.34,1.56,.64,1) backwards,arrivePulse 6.4s 1.9s linear infinite}
+.process.visible .step:nth-child(2) .step-num{animation-delay:var(--d,0s),3.244s}
+.process.visible .step:nth-child(3) .step-num{animation-delay:var(--d,0s),4.844s}
+.process.visible .step:nth-child(4) .step-num{animation-delay:var(--d,0s),6.444s}
+@keyframes arrivePulse{0%{background:var(--bg-secondary);color:var(--accent-1);transform:scale(1);box-shadow:0 0 0 0 rgba(76,175,80,.6)}2%{background:var(--gradient-1);color:#fff;transform:scale(1.1)}9%{box-shadow:0 0 0 14px rgba(76,175,80,0)}16%{background:var(--gradient-1);color:#fff;transform:scale(1.1);box-shadow:0 0 0 0 rgba(76,175,80,0)}20%,100%{background:var(--bg-secondary);color:var(--accent-1);transform:scale(1);box-shadow:0 0 0 0 rgba(76,175,80,0)}}
+
 .step{position:relative;text-align:center;padding:0 .5rem}
 .step-num{width:56px;height:56px;margin:0 auto 1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg-secondary);border:2px solid var(--accent-1);color:var(--accent-1);font-size:1.25rem;position:relative;z-index:1;transition:background .3s,color .3s,transform .3s}
 .step:hover .step-num{background:var(--gradient-1);color:#fff;transform:scale(1.1)}
@@ -62,10 +76,12 @@
   .steps::before{top:28px;bottom:28px;left:28px;right:auto;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
   .process.visible .steps::before{animation-name:drawY}
   @keyframes drawY{to{transform:scaleY(1)}}
+  .step:not(:last-child)::after{left:28px}
+  .process.visible .step:not(:last-child)::after{animation-name:dotHopY}
   .step{display:grid;grid-template-columns:56px 1fr;column-gap:1rem;text-align:left;padding:0}
   .step-num{grid-row:1/3;margin:0}
   .step h3{align-self:end;margin:0}
   .step p{align-self:start}
 }
 @media (max-width:560px){.services-grid{grid-template-columns:1fr}.cta-band{padding:1.5rem}.section-heading{font-size:1.35rem}}
-@media (prefers-reduced-motion:reduce){.fade-up.visible .stagger,.fade-up.visible .step .step-num,.status-dot{animation:none}.steps::before{transform:none}.process.visible .steps::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.fade-up.visible .stagger,.fade-up.visible .step .step-num,.status-dot{animation:none}.steps::before{transform:none}.process.visible .steps::before{animation:none}.step::after{display:none}.process.visible .steps .step .step-num{animation:none}}

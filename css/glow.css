@@ -1,0 +1,76 @@
+/* Glowing green streak that travels around card borders, nonstop.
+   One shared rule-set: add a selector to the list to give another card the effect. */
+@property --glow-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+.preview-card,
+.project-card,
+.featured-card,
+.tl-card,
+.c-card,
+.service-chip,
+.service-row,
+.about-section,
+.about-intro{
+  position:relative;
+  --glow-w:2px;           /* ring thickness */
+  --glow-speed:4.5s;      /* one full lap */
+  --glow-delay:0s;        /* set per card below so they don't move in sync */
+}
+.service-chip{--glow-w:1.5px}
+
+.preview-card::after,
+.project-card::after,
+.featured-card::after,
+.tl-card::after,
+.c-card::after,
+.service-chip::after,
+.service-row::after,
+.about-section::after,
+.about-intro::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  padding:var(--glow-w);
+  pointer-events:none;
+  z-index:5;
+  /* the streak: transparent for most of the lap, a bright green comet near the end */
+  background:conic-gradient(from var(--glow-angle),
+    transparent 0deg,
+    transparent 255deg,
+    rgba(129,199,132,.15) 285deg,
+    #81c784 330deg,
+    #4caf50 350deg,
+    #b9f6ca 359deg,
+    transparent 360deg);
+  /* cut out the middle so only the border ring shows */
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  filter:drop-shadow(0 0 5px rgba(76,175,80,.85));
+  animation:glowSpin var(--glow-speed) linear var(--glow-delay) infinite;
+}
+@keyframes glowSpin{to{--glow-angle:360deg}}
+
+/* desync neighbouring cards */
+.preview-card:nth-child(2),.project-card:nth-child(2n),.c-card:nth-child(2),.service-chip:nth-child(2n){--glow-delay:-1.1s}
+.preview-card:nth-child(3),.project-card:nth-child(3n),.c-card:nth-child(3),.service-chip:nth-child(3n){--glow-delay:-2.3s}
+.preview-card:nth-child(4),.project-card:nth-child(4n),.service-chip:nth-child(5n){--glow-delay:-3.4s}
+.tl-card,.featured-card,.service-row{--glow-delay:-.7s}
+.tl-card:nth-of-type(2n),.service-row:nth-of-type(2n){--glow-delay:-2.6s}
+
+/* dark mode: a touch brighter so it reads on #1a1b20 */
+html.dark-mode .preview-card::after,
+html.dark-mode .project-card::after,
+html.dark-mode .featured-card::after,
+html.dark-mode .tl-card::after,
+html.dark-mode .c-card::after,
+html.dark-mode .service-chip::after,
+html.dark-mode .service-row::after,
+html.dark-mode .about-section::after,
+html.dark-mode .about-intro::after{filter:drop-shadow(0 0 7px rgba(76,175,80,1))}
+
+@media (prefers-reduced-motion:reduce){
+  .preview-card::after,.project-card::after,.featured-card::after,.tl-card::after,
+  .c-card::after,.service-chip::after,.service-row::after,.about-section::after,.about-intro::after{animation:none;display:none}
+}

@@ -22,14 +22,14 @@
 .top-social-link[title="Email"],.social-card[href^="mailto"]{--brand:#ea4335}
 html.dark-mode .top-social-link[title="GitHub"],html.dark-mode .social-card[href*="github"]{--brand:#e6edf3}
 .top-social-link{position:relative;color:var(--brand,var(--text-secondary));animation:socialFloat 3.6s ease-in-out infinite}
-.top-social-link::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--brand,var(--accent-1));opacity:0;pointer-events:none;animation:socialRing 2.8s ease-out infinite}
+
 .top-social-link:nth-child(2),.top-social-link:nth-child(2)::after{animation-delay:.3s}
 .top-social-link:nth-child(3),.top-social-link:nth-child(3)::after{animation-delay:.6s}
 .top-social-link:nth-child(4),.top-social-link:nth-child(4)::after{animation-delay:.9s}
 .top-social-link:nth-child(5),.top-social-link:nth-child(5)::after{animation-delay:1.2s}
 .top-social-link:nth-child(6),.top-social-link:nth-child(6)::after{animation-delay:1.5s}
-.top-social-link:hover{animation-play-state:paused;box-shadow:0 8px 20px -6px var(--brand,var(--accent-1))}
-.top-social-link:hover i{animation:socialWiggle .6s ease}
+
+
 .social-card{animation:socialFloat 4.2s ease-in-out infinite}
 .social-card:nth-child(2){animation-delay:.4s}.social-card:nth-child(3){animation-delay:.8s}.social-card:nth-child(4){animation-delay:1.2s}.social-card:nth-child(5){animation-delay:1.6s}
 .social-card i{color:var(--brand,var(--accent-1));animation:socialGlow 2.6s ease-in-out infinite;transition:color .3s}
